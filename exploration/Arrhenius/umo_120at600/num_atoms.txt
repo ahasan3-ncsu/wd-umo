@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at600_1', 'atom_msd_dump.umo_120at600_2', 'atom_msd_dump.umo_120at600_3', 'atom_msd_dump.umo_120at600_4', 'atom_msd_dump.umo_120at600_5']
+209 22831
+248 22792
+202 22838
+258 22782
+181 22859

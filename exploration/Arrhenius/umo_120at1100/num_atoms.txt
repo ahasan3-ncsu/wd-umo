@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at1100_1', 'atom_msd_dump.umo_120at1100_2', 'atom_msd_dump.umo_120at1100_3', 'atom_msd_dump.umo_120at1100_4', 'atom_msd_dump.umo_120at1100_5']
+3595 19445
+2519 20521
+2682 20358
+2446 20594
+4280 18760

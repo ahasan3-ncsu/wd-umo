@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at800_1', 'atom_msd_dump.umo_120at800_2', 'atom_msd_dump.umo_120at800_3', 'atom_msd_dump.umo_120at800_4', 'atom_msd_dump.umo_120at800_5']
+894 22146
+1055 21985
+1024 22016
+1051 21989
+1176 21864

@@ -1,0 +1,7 @@
+LAMMPS (7 Jan 2022)
+  using 48 OpenMP thread(s) per MPI task
+#################################
+######    Initialization
+#################################
+
+log		log.10mo_190at600_5

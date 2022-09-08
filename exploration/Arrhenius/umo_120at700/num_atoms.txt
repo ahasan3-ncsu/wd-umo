@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at700_1', 'atom_msd_dump.umo_120at700_2', 'atom_msd_dump.umo_120at700_3', 'atom_msd_dump.umo_120at700_4', 'atom_msd_dump.umo_120at700_5']
+489 22551
+599 22441
+527 22513
+619 22421
+642 22398

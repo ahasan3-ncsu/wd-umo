@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at1000_1', 'atom_msd_dump.umo_120at1000_2', 'atom_msd_dump.umo_120at1000_3', 'atom_msd_dump.umo_120at1000_4', 'atom_msd_dump.umo_120at1000_5']
+2138 20902
+1951 21089
+1905 21135
+2348 20692
+1932 21108

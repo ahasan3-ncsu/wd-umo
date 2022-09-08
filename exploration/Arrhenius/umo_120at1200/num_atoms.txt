@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at1200_1', 'atom_msd_dump.umo_120at1200_2', 'atom_msd_dump.umo_120at1200_3', 'atom_msd_dump.umo_120at1200_4', 'atom_msd_dump.umo_120at1200_5']
+5127 17913
+3973 19067
+4906 18134
+3521 19519
+3811 19229

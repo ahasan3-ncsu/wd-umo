@@ -1,0 +1,6 @@
+['atom_msd_dump.umo_120at900_1', 'atom_msd_dump.umo_120at900_2', 'atom_msd_dump.umo_120at900_3', 'atom_msd_dump.umo_120at900_4', 'atom_msd_dump.umo_120at900_5']
+1534 21506
+1562 21478
+1740 21300
+1435 21605
+1435 21605
