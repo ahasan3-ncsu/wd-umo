@@ -3,7 +3,8 @@
 import sys
 
 def main():
-    # input "unwDump" and "sqdi_last" files
+    # input "unwDump" files
+    # "sqdi_last" filenames are inherited from unwDump
     files = sys.argv[1:]
     print(files)
 
@@ -26,11 +27,12 @@ def extract(file):
         foo = f.readlines()
     for i in range(len(foo)):
         tmp = foo[i].split()
-        foo[i] = [int(tmp[0]), float(tmp[1]) < 3]
+        foo[i] = [int(tmp[0]), float(tmp[1]) > 3]
 
-    num_gb_u = 0; num_gb_mo = 0
+    num_tot = 0; num_gb_u = 0; num_gb_mo = 0
     for line in foo:
-        if not line[1]:               # gb
+        if line[1]:               # gb
+            num_tot += 1
             if line[0] == 1:        # U in gb
                 num_gb_u += 1
             elif line[0] == 2:      # Mo in gb
@@ -38,8 +40,9 @@ def extract(file):
 
     buffDiff = 10
     buffLen = 50
-    gb_u_2d = [0.0]*buffLen; gb_mo_2d = [0.0]*buffLen
-    gb_u_3d = [0.0]*buffLen; gb_mo_3d = [0.0]*buffLen
+    u_x = [0.0]*buffLen; u_y = [0.0]*buffLen; u_z = [0.0]*buffLen
+    mo_x = [0.0]*buffLen; mo_y = [0.0]*buffLen; mo_z = [0.0]*buffLen
+    tot_x = [0.0]*buffLen; tot_y = [0.0]*buffLen; tot_z = [0.0]*buffLen
 
     start = 20
     for b in range(start, timesteps-buffLen, buffDiff):
@@ -51,45 +54,43 @@ def extract(file):
         for j in range(buffLen):
             for ii in range(N):
                 r_curr = [float(x) for x in jar[(b+j+1)*chunk+9+ii].split()[2:]]
-                d2 = (r_curr[0] - r_init[ii][0]) ** 2 + (r_curr[2] - r_init[ii][2]) ** 2
-                d3 = d2 + (r_curr[1] - r_init[ii][1]) ** 2
-                if foo[ii][1]:          # bulk
-                    if foo[ii][0] == 1:         # U in bulk
-                        bulk_u[j] += d3
-                    elif foo[ii][0] == 2:       # Mo in bulk
-                        bulk_mo[j] += d3
-                else:                   # gb
+                if foo[ii][1]:                   # gb
+                    x2 = (r_curr[0] - r_init[ii][0]) ** 2
+                    y2 = (r_curr[1] - r_init[ii][1]) ** 2
+                    z2 += (r_curr[2] - r_init[ii][2]) ** 2
+                    tot_x[j] += x2; tot_y[j] += y2; tot_z[j] += z2
                     if foo[ii][0] == 1:         # U in gb
-                        gb_u_2d[j] += d2
-                        gb_u_3d[j] += d3
+                        u_x[j] += x2; u_y[j] += y2; u_z[j] += z2
                     elif foo[ii][0] == 2:       # Mo in gb
-                        gb_mo_2d[j] += d2
-                        gb_mo_3d[j] += d3
+                        mo_x[j] += x2; mo_y[j] += y2; mo_z[j] += z2
 
     numBuff = (timesteps - buffLen - start) // buffDiff + 1
+
+    # per atom quantities
+    tot_xpa = [x / num_tot / numBuff for x in tot_x]
+    tot_ypa = [x / num_tot / numBuff for x in tot_y]
+    tot_zpa = [x / num_tot / numBuff for x in tot_z]
     # avoid "div by zero" error
-    if num_bulk_u:
-        bulk_u = [x / num_bulk_u / numBuff for x in bulk_u]
     if num_gb_u:
-        gb_u_2d = [x / num_gb_u / numBuff for x in gb_u_2d]
-        gb_u_3d = [x / num_gb_u / numBuff for x in gb_u_3d]
-    if num_bulk_mo:
-        bulk_mo = [x / num_bulk_mo / numBuff for x in bulk_mo]
+        u_xpa = [x / num_gb_u / numBuff for x in u_x]
+        u_ypa = [x / num_gb_u / numBuff for x in u_y]
+        u_zpa = [x / num_gb_u / numBuff for x in u_z]
     if num_gb_mo:
-        gb_mo_2d = [x / num_gb_mo / numBuff for x in gb_mo_2d]
-        gb_mo_3d = [x / num_gb_mo / numBuff for x in gb_mo_3d]
+        mo_xpa = [x / num_gb_u / numBuff for x in mo_x]
+        mo_ypa = [x / num_gb_u / numBuff for x in mo_y]
+        mo_zpa = [x / num_gb_u / numBuff for x in mo_z]
 
     with open(writeFile, 'a') as f:
         f.write(f'#Number of buffers: {numBuff}\n' +
                 f'#U in gb: {num_gb_u}; #Mo in gb: {num_gb_mo}\n' +
-                f'#U in bulk: {num_bulk_u}; #Mo in bulk: {num_bulk_mo}\n' +
-                '#Buffer averaged mean squared displacements\n' +
+                '#Buffer averaged directional MSDs in GB\n' +
                 '#gb_u_2d gb_mo_2d gb_u_3d gb_mo_3d bulk_u bulk_mo\n' +
-                '0.0 0.0 0.0 0.0 0.0 0.0\n')
+                '#u_x2 u_y2 u_z2 mo_x2 mo_y2 mo_z2 tot_x2 tot_y2 tot_z2' +
+                '0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n')
         for i in range(buffLen):
-            f.write(f'{gb_u_2d[i]:.5} {gb_mo_2d[i]:.5} ' +
-                    f'{gb_u_3d[i]:.5} {gb_mo_3d[i]:.5} ' +
-                    f'{bulk_u[i]:.5} {bulk_mo[i]:.5}\n')
+            f.write(f'{u_xpa[i]:.5} {u_ypa[i]:.5} {u_zpa[i]:.5} ' +
+                    f'{mo_xpa[i]:.5} {mo_ypa[i]:.5} {mo_zpa[i]:.5} ' +
+                    f'{tot_xpa[i]:.5} {tot_ypa[i]:.5} {tot_zpa[i]:.5}\n')
 
 if __name__ == '__main__':
     main()
