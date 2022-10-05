@@ -57,7 +57,7 @@ def extract(file):
                 if foo[ii][1]:                   # gb
                     x2 = (r_curr[0] - r_init[ii][0]) ** 2
                     y2 = (r_curr[1] - r_init[ii][1]) ** 2
-                    z2 += (r_curr[2] - r_init[ii][2]) ** 2
+                    z2 = (r_curr[2] - r_init[ii][2]) ** 2
                     tot_x[j] += x2; tot_y[j] += y2; tot_z[j] += z2
                     if foo[ii][0] == 1:         # U in gb
                         u_x[j] += x2; u_y[j] += y2; u_z[j] += z2
@@ -82,10 +82,9 @@ def extract(file):
 
     with open(writeFile, 'a') as f:
         f.write(f'#Number of buffers: {numBuff}\n' +
-                f'#U in gb: {num_gb_u}; #Mo in gb: {num_gb_mo}\n' +
+                f'#U in gb: {num_gb_u}\n#Mo in gb: {num_gb_mo}\n' +
                 '#Buffer averaged directional MSDs in GB\n' +
-                '#gb_u_2d gb_mo_2d gb_u_3d gb_mo_3d bulk_u bulk_mo\n' +
-                '#u_x2 u_y2 u_z2 mo_x2 mo_y2 mo_z2 tot_x2 tot_y2 tot_z2' +
+                '#u_x2 u_y2 u_z2 mo_x2 mo_y2 mo_z2 tot_x2 tot_y2 tot_z2\n' +
                 '0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n')
         for i in range(buffLen):
             f.write(f'{u_xpa[i]:.5} {u_ypa[i]:.5} {u_zpa[i]:.5} ' +
