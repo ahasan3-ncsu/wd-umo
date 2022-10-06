@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 def draw(fileName):
     with open(fileName, 'r') as f:
         jar = f.readlines()
-    jar = jar[6:]
+    jar = jar[5:]
 
     step = []
     x = []; y = []; z = []

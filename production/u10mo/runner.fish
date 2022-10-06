@@ -7,7 +7,8 @@ for i in $tilts
 	for j in $temps
 		cd 10mo_{$i}at{$j}
 		#../../clfMsdLinReg.py buff_msd.* &
-		../../buff_xyz.py unwDump.* &
+		#../../buff_xyz.py unwDump.* &
+		../../xyzMsdLinReg.py buff_xyz.* &
 		cd ../
 	end
 end
