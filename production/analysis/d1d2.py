@@ -6,9 +6,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-def func(x, a, c):
-    return a - c * x;
-
 def draw(file, mark, colo, lstyle):
     with open(file, 'r') as f:
         jar = f.readlines()
@@ -17,7 +14,6 @@ def draw(file, mark, colo, lstyle):
     fileName = file[file.find('s.')+2:]
 
     x = []
-    # misnomer alert
     y_tot = []; e_tot = []
     for line in jar:
         tmp = line.split()
@@ -38,7 +34,11 @@ def draw(file, mark, colo, lstyle):
     #p2, c2 = curve_fit(func, overT, logD_tot)
     #tot_fit2 = [func(x, *p2) for x in overT]
 
-    tot_fit = [tot_fit1[i] + tot_fit2[i] for i in range(len(tot_fit1))]
+    def d1d2(x, l=1):
+        return l * (np.exp(b1) * np.exp(m1 * x) + np.exp(b2) * np.exp(m2 * x))
+
+    p, c = curve_fit(d1d2, overT, y_tot)
+    tot_fit = [d1d2(x, *p) for x in overT]
     #tot_fit = tot_fit1
 
     colo1 = next(colo)
@@ -46,7 +46,7 @@ def draw(file, mark, colo, lstyle):
     lstyle1 = next(lstyle); lstyle2 = next(lstyle)
     mark1 = next(mark); mark2 = next(mark)
 
-    plt.plot(overT, np.exp(tot_fit1)+np.exp(tot_fit2), ls=lstyle1, color=tint1)
+    plt.plot(overT, tot_fit, ls=lstyle1, color=tint1)
     #plt.plot(overT, np.exp(tot_fit), ls=lstyle1, color=tint1)
     plt.scatter(overT, y_tot, marker=mark1, color=tint1)
     #plt.errorbar(overT, y_tot, e_tot, color=tint, ls='None', capsize=3)
