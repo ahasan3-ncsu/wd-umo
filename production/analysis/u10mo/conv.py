@@ -1,3 +1,5 @@
+import numpy as np
+
 with open('u10mo_table.csv', 'r') as f:
     jar = f.readlines()
 
@@ -9,4 +11,10 @@ for ii in range(7):
         foo[jj][ii] = float(tmp[jj + 1])
 
 temp = [x for x in range(600, 1300, 100)]
+k = 8.617e-5
+x = [1/k/t for t in temp]
 
+for bar in foo:
+    y = [np.log(d) for d in bar]
+    m, b = np.polyfit(x, y, 1)
+    print(np.exp(b), -m)
