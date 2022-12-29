@@ -84,7 +84,7 @@ def main():
     plt.tight_layout()
     #plt.savefig(f"{files[0].split('/')[0]}_lin.pdf")
     #plt.savefig(f"asym_twist.pdf")
-    plt.savefig(f"composition_sub.pdf")
+    #plt.savefig(f"composition_sub.pdf")
     plt.show()
 
 if __name__ == '__main__':

@@ -21,34 +21,29 @@ def draw(file, mark, colo, lstyle):
         y_tot.append(float(tmp[5]))
         e_tot.append(float(tmp[6]))
 
-    overT = [1/T for T in x]
+    overT = [1e4/T for T in x]
     logD_tot = [np.log(D) for D in y_tot]
 
     m1, b1 = np.polyfit(overT[-3:], logD_tot[-3:], 1)
-    tot_fit1 = [m1*x+b1 for x in overT]
+    tot_fit1 = [m1*x+b1 for x in overT[-3:]]
 
-    m2, b2 = np.polyfit(overT[:3], logD_tot[:3], 1)
-    tot_fit2 = [m2*x+b2 for x in overT]
-
-    tot_fit = [y for y in tot_fit2[:4]]
-    for x in tot_fit1[-3:]:
-        tot_fit.append(x)
-    print(tot_fit)
+    m2, b2 = np.polyfit(overT[:4], logD_tot[:4], 1)
+    tot_fit2 = [m2*x+b2 for x in overT[:4]]
 
     colo1 = next(colo)
     tint1 = plt.cm.jet(1-colo1); tint2 = plt.cm.jet(colo1)
     lstyle1 = next(lstyle); lstyle2 = next(lstyle)
     mark1 = next(mark); mark2 = next(mark)
 
-    plt.plot(overT, np.exp(tot_fit), ls=lstyle1, color=tint1)
-    #plt.plot(overT, np.exp(tot_fit), ls=lstyle1, color=tint1)
+    plt.plot(overT[-3:], np.exp(tot_fit1), ls=lstyle1, color=tint1)
+    plt.plot(overT[:4], np.exp(tot_fit2), ls=lstyle1, color=tint1)
     plt.scatter(overT, y_tot, marker=mark1, color=tint1)
     #plt.errorbar(overT, y_tot, e_tot, color=tint, ls='None', capsize=3)
     #plt.plot([], [], color=tint, marker=next(mark), ls=next(lstyle),
     #        label=f'{{{fileName[-3:]}}}')
     #tag = f"{fileName.split('_')[0]} {{{fileName.split('_')[1]}}}"
     #tag = f"{{{fileName.split('_')[1]}}}"
-    tag = f"{file.split('/')[0]}"
+    tag = f"u10mo {{{file[-3:]}}}"
     plt.plot([], [], color=tint1, marker=mark1, ls=lstyle1, label=tag)
 
 def main():
@@ -63,14 +58,14 @@ def main():
     for file in files:
         draw(file, markers, tints, lines)
 
-    #plt.ylim(1e-13, 1e-10)
-    plt.xlabel('1/T (1/K)')
+    plt.ylim(1e-13, 1e-10)
+    plt.xlabel(r'$10^4$/T (1/K)')
     plt.ylabel(r'Diffusivity (m$^2$s$^{-1}$)')
     plt.yscale('log')
     plt.legend()
     plt.tight_layout()
     #plt.savefig(f"{files[0].split('/')[0]}_lin.pdf")
-    #plt.savefig(f"asym_twist.pdf")
+    plt.savefig(f"2reg.pdf")
     plt.show()
 
 if __name__ == '__main__':

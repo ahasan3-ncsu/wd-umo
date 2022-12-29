@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from statistics import mean, stdev
 
 def main():
+    # feed all the "buff_msd" files in the subdirs
     files = sys.argv[1:]
     foo = [[0 for j in range(5)] for i in range(7)]
 
