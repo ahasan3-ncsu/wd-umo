@@ -63,7 +63,7 @@ def main():
         draw(file, columns, tags, markers, tints, lines)
 
     # change the y axis range
-    plt.ylim(1e-22, 1e-10)
+    plt.ylim(1e-24, 1e-10)
     plt.xlabel(r'$10^4$/T (1/K)')
     plt.ylabel(r'Diffusivity (m$^2$s$^{-1}$)')
     plt.yscale('log')
