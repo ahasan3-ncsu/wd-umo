@@ -52,22 +52,22 @@ def main():
         [0,3], [0,1], [0,5], [0,1]))
     tags = itertools.cycle((
         r'$D^U_{gb}$',
-        r'$D^U_{self}$ (S1)',
+        r'$D^U_{self}$ (S)',
         r'$D^{Mo}_{gb}$',
-        r'$D^{Mo}_{self}$ (S1)',
+        r'$D^{Mo}_{self}$ (S)',
         r'$D^{Xe}_{gb}$',
-        r'$D^{Xe}_{intr}$ (P2)'))
+        r'$D^{Xe}_{intr}$ (P)'))
 
     plt.figure(figsize=(5,6))
     for file in files:
         draw(file, columns, tags, markers, tints, lines)
 
     # change the y axis range
-    plt.ylim(1e-24, 1e-10)
+    plt.ylim(1e-28, 1e-10)
     plt.xlabel(r'$10^4$/T (1/K)')
     plt.ylabel(r'Diffusivity (m$^2$s$^{-1}$)')
     plt.yscale('log')
-    plt.legend()
+    plt.legend(loc='center right')
     plt.tight_layout()
     # change the output name in the next line
     plt.savefig('comparison.pdf')

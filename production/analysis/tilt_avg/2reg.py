@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-def draw(file, mark, colo, lstyle):
+def draw(file, mark, colo, lstyle, flag):
     with open(file, 'r') as f:
         jar = f.readlines()
     jar = jar[2:]
@@ -40,7 +40,7 @@ def draw(file, mark, colo, lstyle):
     plt.plot(overT[p:], np.exp(tot_fit1), ls=lstyle1, color=tint1)
     plt.plot(overT[:q], np.exp(tot_fit2), ls=lstyle1, color=tint1)
     plt.scatter(overT, y_tot, marker=mark1, color=tint1)
-    tag = file[:-4]
+    tag = next(flag)
     plt.plot([], [], color=tint1, marker=mark1, ls=lstyle1, label=tag)
 
 def main():
@@ -48,12 +48,16 @@ def main():
     tints = itertools.cycle((0.2,0.8,0.4,0.6,0.0,1.0))
     #tints = itertools.cycle(('#0c7fd0', '#0cd04a', '#c8d00c', '#d0420c', '#d00c8d', '#052d2a'))
     lines = itertools.cycle(('-', '--', ':', '-.', (0, (5, 10)), (0, (3, 1, 1, 10))))
+    tags = itertools.cycle((
+        r'$\gamma$U-7Mo',
+        r'$\gamma$U-10Mo',
+        r'$\gamma$U-12Mo'))
 
     plt.figure(figsize=(5,4))
     # input "diffusivities" files
     files = sys.argv[1:]
     for file in files:
-        draw(file, markers, tints, lines)
+        draw(file, markers, tints, lines, tags)
 
     plt.ylim(1e-13, 1e-10)
     plt.xlabel(r'$10^4$/T (1/K)')

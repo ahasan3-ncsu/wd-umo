@@ -31,6 +31,7 @@ def draw(file, mark, colo, lstyle):
     lstyle1 = next(lstyle)
     mark1 = next(mark)
     tag = f"{fileName.split('_')[0]} {{{fileName.split('_')[1]}}}"
+    #tag = f"{{{fileName.split('_')[1]}}}"
     #tag = f"{fileName[fileName.find('/')+1:fileName.find('.')]}"
 
     plt.plot(overT, np.exp(u_fit), ls=lstyle1, color=tint1)
