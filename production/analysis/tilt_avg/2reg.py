@@ -24,7 +24,7 @@ def draw(file, mark, colo, lstyle, flag):
     overT = [1e4/T for T in x]
     logD_tot = [np.log(D) for D in y_tot]
 
-    p = -3
+    p = -4
     m1, b1 = np.polyfit(overT[p:], logD_tot[p:], 1)
     tot_fit1 = [m1*x+b1 for x in overT[p:]]
 
