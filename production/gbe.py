@@ -37,12 +37,14 @@ def main():
 
     # hardcoded value, but it can retrieved
     # using this script with slight modification
-    e0 = -4.5565576171875
+    #e0 = -4.6369915771484 # 600 K
+    e0 = -4.5565576171875 # 1200 K
     gbe = []
-    for pe, ar, nu in zip(atomPE, ifA, nA):
-        gbe.append((pe - e0) * nu/2/ar * 16)
+    for e, ar, nu in zip(atomPE, ifA, nA):
+        gbe.append((e - e0) * nu/2/ar * 16)
 
     print(gbe)
+    print(mean(gbe), stdev(gbe))
 
 if __name__ == '__main__':
     main()
