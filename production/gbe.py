@@ -8,24 +8,14 @@ def extract(relFile):
         jar = f.readlines()
 
     tmp = jar[-1].split()
+    pe = float(tmp[2])
     lx, lz = float(tmp[5]), float(tmp[7])
     na = float(tmp[8]) + float(tmp[9])
-
-    msdFile = relFile.replace('relax', 'msd')
-    with open(msdFile, 'r') as f:
-        foo = f.readlines()
-    tra = foo[-20:]
-
-    eSum = 0
-    for line in tra:
-        eSum += float(line.split()[2])
-    pe = eSum/len(tra)
 
     return pe/na, lx*lz, na
 
 def main():
     # input "relax" files
-    # it also replaces 'relax' with 'msd'
     files = sys.argv[1:]
 
     atomPE = []; ifA = []; nA = []
@@ -37,8 +27,7 @@ def main():
 
     # hardcoded value, but it can retrieved
     # using this script with slight modification
-    #e0 = -4.6369915771484 # 600 K
-    e0 = -4.5565576171875 # 1200 K
+    e0 = -4.556561279296875 # 1200 K
     gbe = []
     for e, ar, nu in zip(atomPE, ifA, nA):
         gbe.append((e - e0) * nu/2/ar * 16)
