@@ -1,0 +1,50 @@
+log		grain130a.log
+
+units		metal
+boundary	p p p
+atom_style	atomic
+
+region		jar block 0 49.64776 -100 100 0 12.56
+create_box	2 jar
+region		top block INF INF -0.1 100 INF INF
+lattice		bcc 3.14 orient x 3 1 0 orient y -1 3 0 orient z 0 0 1
+create_atoms	1 region top
+region		bottom block INF INF -100 0.1 INF INF
+lattice		bcc 3.14 orient x 3 -1 0 orient y 1 3 0 orient z 0 0 1
+create_atoms	1 region bottom
+
+pair_style	adp
+pair_coeff	* * /home/ahasan3/builds/lammps/build/Cluster/U_Mo.alloy.adp U Mo
+
+group		up region top
+group		down region bottom
+delete_atoms	overlap 2.7 up down
+
+set		region jar type/ratio 2 0.22 723451
+
+velocity	all create 1200 723451
+
+variable	V equal vol
+variable	E equal pe
+variable	P equal press
+variable	T equal temp
+variable	Lx equal lx
+variable	Ly equal ly
+variable	Lz equal lz
+
+fix		1 all nph aniso 0 0 0.1
+fix		2 all langevin 1200 1200 0.01 723451 gjf vhalf zero yes
+fix		3 all ave/time 1 250 1000 v_E v_T v_P v_V file step130a.avg
+fix		4 all ave/time 1 50000 100000 v_E v_T v_P v_V v_Lx v_Ly v_Lz file end130a.avg
+
+dump		1 all atom 1000 grain130a.dump
+
+group		u type 1
+group		mo type 2
+variable	c1 equal count(u)
+variable	c2 equal count(mo)
+
+thermo_style	custom step pe temp press vol v_c1 v_c2
+thermo		1000
+
+run		100000

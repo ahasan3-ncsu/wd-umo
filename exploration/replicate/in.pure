@@ -1,0 +1,42 @@
+log		grainpure.log
+
+units		metal
+boundary	p p p
+atom_style	atomic
+
+region		jar block 0 50.24 -100.48 100.48 0 12.56
+lattice		bcc 3.14
+create_box	2 jar
+create_atoms	1 region jar
+
+pair_style	adp
+pair_coeff	* * /home/ahasan3/builds/lammps/build/Cluster/U_Mo.alloy.adp U Mo
+
+set		region jar type/ratio 2 0.22 723451
+
+velocity	all create 1200 723451
+
+variable	V equal vol
+variable	E equal pe
+variable	P equal press
+variable	T equal temp
+variable	Lx equal lx
+variable	Ly equal ly
+variable	Lz equal lz
+
+fix		1 all nph aniso 0 0 0.1
+fix		2 all langevin 1200 1200 0.01 723451 gjf vhalf zero yes
+fix		3 all ave/time 1 250 1000 v_E v_T v_P v_V file steppure.avg
+fix		4 all ave/time 1 50000 100000 v_E v_T v_P v_V v_Lx v_Ly v_Lz file endpure.avg
+
+dump		1 all atom 1000 grainpure.dump
+
+group		u type 1
+group		mo type 2
+variable	c1 equal count(u)
+variable	c2 equal count(mo)
+
+thermo_style	custom step pe temp press vol v_c1 v_c2
+thermo		1000
+
+run		100000
