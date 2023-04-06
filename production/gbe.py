@@ -25,14 +25,15 @@ def main():
         ifA.append(area)
         nA.append(numb)
 
+    #print(mean(atomPE))
     # hardcoded value, but it can retrieved
     # using this script with slight modification
-    e0 = -4.556561279296875 # 1200 K
+    e0 = -4.556560281065089 # 1200 K
     gbe = []
     for e, ar, nu in zip(atomPE, ifA, nA):
         gbe.append((e - e0) * nu/2/ar * 16)
 
-    print(gbe)
+    #print(gbe)
     print(mean(gbe), stdev(gbe))
 
 if __name__ == '__main__':
