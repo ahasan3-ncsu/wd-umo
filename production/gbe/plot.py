@@ -26,8 +26,8 @@ def main():
         q = (t% 100) // 10
         mang.append(360 * np.arctan(p/q) / np.pi)
 
-    for gbe in [y_gbe, e_gbe, b_gbe]:
-        gbe = [x for _, x in sorted(zip(mang, gbe))]
+    for g in [y_gbe, e_gbe, b_gbe]:
+        g[:] = [x for _, x in sorted(zip(mang, g))]
     mang = sorted(mang)
 
     plt.figure(figsize=(5,4))
