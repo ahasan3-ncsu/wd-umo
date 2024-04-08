@@ -3,19 +3,23 @@
 import sys
 import matplotlib.pyplot as plt
 
-file = sys.argv[1]
-with open(file) as f:
-    jar = f.readlines()
+files = sys.argv[1:]
 
-jar = jar[464:]
+for file in files:
+    print(file)
 
-x = []
-y = []
+    with open(file) as f:
+        jar = f.readlines()
 
-for line in jar:
-    tmp = line.split()
-    x.append(float(tmp[1]))
-    y.append(float(tmp[3]))
+    jar = jar[-110:]
 
-plt.plot(x, y, marker='o')
-plt.show()
+    x = []
+    y = []
+
+    for line in jar:
+        tmp = line.split()
+        x.append(float(tmp[1]))
+        y.append(float(tmp[3]))
+
+    plt.plot(x, y, marker='o')
+    plt.show()
