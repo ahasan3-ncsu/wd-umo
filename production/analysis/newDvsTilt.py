@@ -10,8 +10,8 @@ def extract(file):
     with open(file, 'r') as f:
         jar = f.readlines()
 
-    #jar = jar[3]    # 700 K
-    jar = jar[7]    # 1100 K
+    #jar = jar[2]    # 600 K
+    jar = jar[8]    # 1200 K
     fileName = file[file.find('s.')+2:]
     return fileName, jar
 
@@ -51,9 +51,9 @@ def main():
     tilt = sorted(tilt)
 
     tags = itertools.cycle((
-        r'$\overline{D}^U_{\parallel}$',
-        r'$\overline{D}^{Mo}_{\parallel}$',
-        r'$\overline{D}^{Xe}_{\parallel}$'))
+        r'$D^U_{\parallel}$',
+        r'$D^{Mo}_{\parallel}$',
+        r'$D^{Xe}_{\parallel}$'))
 
     plt.figure(figsize=(5,4))
     plt.errorbar(tilt, y_u, e_u, color=plt.cm.jet(0.0), marker='o', ls= '-',
@@ -63,8 +63,8 @@ def main():
     plt.errorbar(tilt, y_xe, e_xe, color=plt.cm.jet(0.8), marker='s', ls='-.',
             elinewidth=1, capsize=5, capthick=3, label=next(tags))
 
-    #yhigh = 1.5e-12     # 700 K
-    yhigh = 0.4e-10     # 1100 K
+    #yhigh = 6.0e-13     # 600 K
+    yhigh = 1.0e-10     # 1200 K
     csl = [r'$\Sigma$41(190)', r'$\Sigma$13(150)', r'$\Sigma$5(130)',
             r'$\Sigma$5(120)', r'$\Sigma$17(350)', r'$\Sigma$25(340)']
     for i, txt in enumerate(csl):
