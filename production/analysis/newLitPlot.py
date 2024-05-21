@@ -10,12 +10,14 @@ def draw(file, colus, flags, mark, colo, lstyle):
         jar = f.readlines()
     jar = jar[2:]
 
-    x = []; y = []
+    x = []; y = []; e = []
     colu1 = next(colus)
     for line in jar:
         tmp = line.split()
         x.append(float(tmp[colu1[0]]))
         y.append(float(tmp[colu1[1]]))
+        if len(colu1) == 3:
+            e.append(float(tmp[colu1[2]]))
 
     overT = [1e4/T for T in x]
     logD = [np.log(D) for D in y]
@@ -30,8 +32,16 @@ def draw(file, colus, flags, mark, colo, lstyle):
     tag = next(flags)
 
     plt.plot(overT, np.exp(y_fit), ls=lstyle1, color=tint1)
-    plt.scatter(overT, y, marker=mark1, color=tint1)
-    plt.plot([], [], color=tint1, marker=mark1, ls=lstyle1, label=tag)
+    if len(colu1) == 3:
+        plt.errorbar(overT, y, e,
+                     marker=mark1, color=tint1, ls='none', capsize=3)
+        plt.errorbar([12], [1e-6], [1e-7],
+                     color=tint1, marker=mark1, ls=lstyle1,
+                     capsize=3, label=tag)
+    else:
+        plt.scatter(overT, y, marker=mark1, color=tint1)
+        plt.errorbar([], [], [], elinewidth=0,
+                     color=tint1, marker=mark1, ls=lstyle1, label=tag)
 
 def main():
     # input files where x and y are in columns
@@ -48,8 +58,8 @@ def main():
         (0, (5, 10)), (0, (3, 1, 1, 10))))
 
     # hardcoded
-    columns = itertools.cycle(([0,1], [0,1],
-        [0,2], [0,1], [0,3], [0,1]))
+    columns = itertools.cycle(([0,1,4], [0,1],
+        [0,2,5], [0,1], [0,3,6], [0,1]))
     tags = itertools.cycle((
         r'$\overline{D}^U_{\parallel}$',
         r'$D^U_{self}$ (S)',

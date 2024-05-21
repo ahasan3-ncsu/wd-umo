@@ -11,14 +11,14 @@ def draw(file, mark, colo, lstyle, flag):
         jar = f.readlines()
     jar = jar[2:]
 
-    x = []
-    # misnomer alert
-    y = []
+    x = []; y = []; e = []
     for line in jar:
         tmp = line.split()
         x.append(float(tmp[0]))
         #y.append(float(tmp[2]))
+        #e.append(float(tmp[6]))
         y.append(float(tmp[4]))
+        e.append(float(tmp[8]))
 
     overT = [1e4/T for T in x]
     logD = [np.log(D) for D in y]
@@ -27,21 +27,24 @@ def draw(file, mark, colo, lstyle, flag):
     fit = [m1*x+b1 for x in overT]
 
     colo1 = next(colo)
-    tint1 = plt.cm.jet(1-colo1); tint2 = plt.cm.jet(colo1)
-    lstyle1 = next(lstyle); lstyle2 = next(lstyle)
-    mark1 = next(mark); mark2 = next(mark)
+    tint1 = plt.cm.jet(1-colo1)
+    lstyle1 = next(lstyle)
+    mark1 = next(mark)
 
     plt.plot(overT, np.exp(fit), ls=lstyle1, color=tint1)
-    plt.scatter(overT, y, marker=mark1, color=tint1)
+    plt.errorbar(overT, y, e,
+                 marker=mark1, color=tint1, ls='none', capsize=3)
 
     tag = next(flag)
-    plt.plot([], [], color=tint1, marker=mark1, ls=lstyle1, label=tag)
+    plt.errorbar([12], [1e-15], [1e-16],
+                 color=tint1, marker=mark1, ls=lstyle1,
+                 capsize=3, label=tag)
 
 def main():
-    markers = itertools.cycle(('o','v','s','p','x','+'))
-    tints = itertools.cycle((0.2,0.8,0.5,0.6,0.0,1.0))
-    #tints = itertools.cycle(('#0c7fd0', '#0cd04a', '#c8d00c', '#d0420c', '#d00c8d', '#052d2a'))
-    lines = itertools.cycle(('-', '--', '-.', ':', (0, (5, 10)), (0, (3, 1, 1, 10))))
+    markers = itertools.cycle(('o','s','D','v','<','>'))
+    tints = itertools.cycle((0.2,0.8,0.4,0.6,0.0,1.0))
+    lines = itertools.cycle(('-', '--', ':', '-.',
+                             (0, (5, 10)), (0, (3, 1, 1, 10))))
     tags = itertools.cycle((
         r'$\gamma$U-7Mo',
         r'$\gamma$U-10Mo',
